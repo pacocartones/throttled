@@ -237,9 +237,7 @@ func (g *GCRARateLimiterCtx) rateLimitWithReset(ctx context.Context, key string,
 			}
 			// A request larger than the maximum is never allowed, but
 			// the result still reports the key's current state.
-			if tat.After(now) {
-				ttl = tat.Sub(now)
-			}
+			ttl = tat.Sub(now)
 			if quantity != 0 {
 				limited = true
 				break
